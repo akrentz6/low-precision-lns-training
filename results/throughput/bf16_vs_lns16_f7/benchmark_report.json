@@ -1,0 +1,100 @@
+{
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "device_arg": "cuda:0",
+  "torch_version": "2.13.0+cu130",
+  "cuda_version": "13.0",
+  "float_baseline": {
+    "name": "bfloat16",
+    "torch_dtype": "torch.bfloat16"
+  },
+  "lns": {
+    "dtype": "lns16",
+    "storage_bits": 16,
+    "precision": 7,
+    "table": true,
+    "accumulator": "native_f7"
+  },
+  "timing": {
+    "warmup": 10,
+    "iters": 100,
+    "repeats": 10,
+    "statistic": "median of per-repeat mean CUDA-event latency"
+  },
+  "results": [
+    {
+      "operation": "add",
+      "shape": "4096x4096",
+      "float_dtype": "bfloat16",
+      "lns_dtype": "lns16",
+      "lns_precision": 7,
+      "float_latency_ms": 0.11255296230316161,
+      "float_latency_std_ms": 3.890920507499291e-05,
+      "lns_latency_ms": 0.11518464088439942,
+      "lns_latency_std_ms": 6.9894105188572e-05,
+      "slowdown_vs_float": 1.023381690960291,
+      "float_throughput": 149.06063471533105,
+      "lns_throughput": 145.65497510069767,
+      "throughput_unit": "Gelem/s"
+    },
+    {
+      "operation": "mul",
+      "shape": "4096x4096",
+      "float_dtype": "bfloat16",
+      "lns_dtype": "lns16",
+      "lns_precision": 7,
+      "float_latency_ms": 0.11250687599182128,
+      "float_latency_std_ms": 3.089852921321406e-05,
+      "lns_latency_ms": 0.11286527633666993,
+      "lns_latency_std_ms": 5.39021955992515e-05,
+      "slowdown_vs_float": 1.0031855861403058,
+      "float_throughput": 149.12169458175714,
+      "lns_throughput": 148.64816305375123,
+      "throughput_unit": "Gelem/s"
+    },
+    {
+      "operation": "sum",
+      "shape": "4096x4096 -> 4096",
+      "float_dtype": "bfloat16",
+      "lns_dtype": "lns16",
+      "lns_precision": 7,
+      "float_latency_ms": 0.04314624071121216,
+      "float_latency_std_ms": 4.3444072331742835e-05,
+      "lns_latency_ms": 0.22942864418029785,
+      "lns_latency_std_ms": 0.0003623917867537459,
+      "slowdown_vs_float": 5.317465447706492,
+      "float_throughput": 388.8453715421887,
+      "lns_throughput": 73.12607394748638,
+      "throughput_unit": "Ginput/s"
+    },
+    {
+      "operation": "matmul",
+      "shape": "2048x2048 @ 2048x2048",
+      "float_dtype": "bfloat16",
+      "lns_dtype": "lns16",
+      "lns_precision": 7,
+      "float_latency_ms": 0.2557844829559326,
+      "float_latency_std_ms": 4.588976261917133e-05,
+      "lns_latency_ms": 58.54144287109375,
+      "lns_latency_std_ms": 0.2375253533538692,
+      "slowdown_vs_float": 228.8701886626151,
+      "float_throughput": 67.16540810241334,
+      "lns_throughput": 0.2934650794622449,
+      "throughput_unit": "TOP/s"
+    },
+    {
+      "operation": "conv2d",
+      "shape": "32x64x32x32, 64x64x3x3",
+      "float_dtype": "bfloat16",
+      "lns_dtype": "lns16",
+      "lns_precision": 7,
+      "float_latency_ms": 0.06782927989959717,
+      "float_latency_std_ms": 0.0001333318913636878,
+      "lns_latency_ms": 8.6996533203125,
+      "lns_latency_std_ms": 0.03360473912369405,
+      "slowdown_vs_float": 128.25808166016174,
+      "float_throughput": 35.617643406742815,
+      "lns_throughput": 0.2777029170069524,
+      "throughput_unit": "TOP/s"
+    }
+  ]
+}
